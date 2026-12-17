@@ -1,13 +1,13 @@
-# register2arubaPEC
+# register.it 2 aruba (PEC)
 
-Migrazione **non distruttiva** dei messaggi PEC via IMAP, da Register.it ad Aruba PEC, con mantenimento della struttura delle cartelle, verifica dei messaggi trasferiti e rilevamento dei duplicati.
+Migrazione **non distruttiva** dei messaggi PEC via IMAP, da Register.it ad Aruba, con mantenimento della struttura delle cartelle, verifica dei messaggi trasferiti e rilevamento dei duplicati.
 
 Il progetto nasce da una migrazione reale Register.it → Aruba. Lo script è scritto in Python 3.11+ e usa **solo la libreria standard**, senza pacchetti da installare con `pip`.
 
 > [!IMPORTANT]
-> **La modalità predefinita è `dry-run`**: legge e confronta le caselle senza scrivere. Per copiare davvero serve `--execute` **e** digitare `COPIA` dopo aver letto il mapping. La casella di origine è aperta in sola lettura; lo script non elimina, sposta o marca come letti i suoi messaggi.
+> **La modalità predefinita è `dry-run`**: legge e confronta le caselle senza scrivere. Per copiare davvero serve `--execute` **e** digitare `COPIA` dopo aver letto il mapping. La casella di origine è aperta in sola lettura; lo script non elimina, sposta o modifica i messaggi.
 >
-> Prima di una migrazione PEC, conserva un backup indipendente e verifica la migrazione prima di disattivare il servizio originale. Nessuno script IMAP sostituisce la verifica legale/criptografica di firme e ricevute PEC.
+> Verifica sempre la migrazione prima di disattivare il servizio originale.
 
 ## Funzioni
 
@@ -63,7 +63,7 @@ Il programma chiede i due indirizzi PEC e le relative password. Analizza le cart
 python migrazione_pec.py --execute --limit 5
 ```
 
-Controlla il mapping mostrato, quindi digita esattamente `COPIA` per confermare. Il programma copierà fino a **cinque nuovi messaggi** e verificherà ciascuna copia. Le cartelle già esistenti non vengono ricreate.
+Controlla il mapping mostrato, quindi digita `COPIA` per confermare. Il programma copierà fino a **cinque nuovi messaggi** e verificherà ciascuna copia. Le cartelle già esistenti non vengono ricreate.
 
 ### 3. Ricontrolla
 

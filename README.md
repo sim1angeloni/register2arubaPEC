@@ -242,4 +242,4 @@ I test unitari non richiedono credenziali né accesso alle caselle. È stato ino
 
 ## Licenza
 
-Distribuito sotto licenza **MIT**. Consulta il file [`LICENSE`](LICENSE) presente nel repository.
+Distribuito sotto licenza **GNU v3.0**. Consulta il file [`LICENSE`](LICENSE) presente nel repository.

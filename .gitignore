@@ -221,3 +221,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# PEC migration: private or potentially sensitive local data
+*.log
+*.eml
+*.mbox
+*.pst
+*.ost
+*.p12
+*.pfx
+*.pem
+*.key
+origine.eml
+aruba.eml
+*.bak
+*.backup

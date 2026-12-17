@@ -39,7 +39,40 @@ Gli hostname possono essere modificati con `--source-host` e `--dest-host`. Cont
 
 ## Avvio rapido
 
-Clona il repository e apri un terminale nella sua cartella:
+### Opzione 1 — Windows: eseguibile pronto all'uso (consigliata)
+
+Il modo più semplice per iniziare è scaricare **[register2arubaPEC.exe (release v1.0.0)](https://github.com/sim1angeloni/register2arubaPEC/releases/download/v1.0.0/register2arubaPEC.exe)**.
+
+Non occorre installare Python, Git o altri pacchetti. Salva il file in una cartella a tua scelta, apri **PowerShell** in quella cartella ed esegui:
+
+```powershell
+.\register2arubaPEC.exe --dry-run
+```
+
+Per le successive fasi, usa lo stesso eseguibile:
+
+```powershell
+# Prova con un massimo di 5 nuovi messaggi
+.\register2arubaPEC.exe --execute --limit 5
+
+# Ricontrolla quanti messaggi mancano
+.\register2arubaPEC.exe --dry-run
+
+# Migrazione completa
+.\register2arubaPEC.exe --execute
+
+# Verifica finale
+.\register2arubaPEC.exe --dry-run
+```
+
+> [!NOTE]
+> Il file `.exe` della release è destinato a **Windows**. Scaricalo dalla pagina ufficiale [Releases](https://github.com/sim1angeloni/register2arubaPEC/releases/tag/v1.0.0). È un programma da riga di comando: **avvialo da PowerShell**, non con un doppio clic, così puoi vedere i risultati e indicare le opzioni.
+>
+> Gli esempi qui sotto mostrano `python migrazione_pec.py`: se usi l'eseguibile, sostituisci quel prefisso con `.\register2arubaPEC.exe`. Tutti i parametri, incluso `--map`, funzionano allo stesso modo.
+
+### Opzione 2 — Codice sorgente (Windows, macOS e Linux)
+
+Se preferisci usare o modificare lo script Python, oppure non sei su Windows, clona il repository:
 
 ```powershell
 git clone https://github.com/sim1angeloni/register2arubaPEC.git
@@ -47,7 +80,7 @@ cd register2arubaPEC
 python --version
 ```
 
-Su alcune installazioni Windows, al posto di `python` occorre utilizzare `py -3.11` o `py`.
+Serve **Python 3.11 o successivo**; non sono necessarie dipendenze esterne. Su alcune installazioni Windows, al posto di `python` occorre utilizzare `py -3.11` o `py`.
 
 ### 1. Simula (nessuna scrittura)
 
